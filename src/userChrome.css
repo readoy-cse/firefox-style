@@ -1,0 +1,64 @@
+/* ==========================================================================
+   firefox-style - userChrome.css
+   Firefox Nova (v162+): subtle radius on tabs and URL bar,
+   bookmarks shown as boxes aligned with the URL bar.
+   ========================================================================== */
+
+/* ---------- Tunables ---------- */
+:root {
+  --my-radius: 4px;          /* corner radius (0px = fully square) */
+  --my-box-border: #e0457b;  /* bookmark box border color */
+}
+
+/* ---------- Tabs ---------- */
+:root {
+  --tab-border-radius: var(--my-radius) !important;
+}
+
+.tabbrowser-tab .tab-background,
+.tabbrowser-tab .tab-stack {
+  border-radius: var(--my-radius) !important;
+}
+
+/* ---------- URL bar ---------- */
+#urlbar,
+#searchbar {
+  --urlbar-border-radius: var(--my-radius) !important;
+  --urlbar-inner-border-radius: calc(var(--my-radius) - 1px) !important;
+  --urlbarview-border-radius: var(--my-radius) !important;
+  --urlbar-background-border-radius: var(--my-radius) !important;
+}
+
+#urlbar-background,
+#urlbar .urlbar-input-container,
+#searchbar {
+  border-radius: var(--my-radius) !important;
+}
+
+/* ---------- Bookmarks as boxes (same height as the URL bar) ---------- */
+#PlacesToolbarItems > .bookmark-item {
+  border: 1px solid var(--my-box-border) !important;
+  border-radius: var(--my-radius, 4px) !important;
+  box-sizing: border-box !important;
+  height: var(--urlbar-height) !important;
+  min-height: var(--urlbar-height) !important;
+  padding: 0 10px !important;
+  margin-inline: 3px !important;
+  align-items: center !important;
+}
+
+#PlacesToolbarItems > .bookmark-item:hover {
+  background-color: color-mix(in srgb, var(--my-box-border) 18%, transparent) !important;
+}
+
+/* ---------- Vertically center bookmarks on the same line as the URL bar ---------- */
+#nav-bar #personal-bookmarks,
+#nav-bar #PlacesToolbar,
+#nav-bar #PlacesToolbarItems {
+  align-self: stretch !important;
+  align-items: center !important;
+}
+
+#nav-bar #PlacesToolbarItems > .bookmark-item {
+  margin-block: auto !important;
+}
