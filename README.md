@@ -35,7 +35,7 @@ firefox-style/
 3. A list of profiles appears, for example:
 
    ```
-   [1] readoy@shomvob     style: applied    folder: 5sby2qnc.default-release
+   [1] readoy             style: applied    folder: 5sby2qnc.default-release
    [2] default            style: none       folder: 7ui9zi4v.default
    [3] readoy_UU          style: applied    folder: HLdbZmM7.Profile 2
    [4] readoy.cse         style: none       folder: uMR1u9Yn.Profile 1
